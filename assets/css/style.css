@@ -1,0 +1,765 @@
+:root {
+    /* Core palette — warm gold & cream glassmorphism, matched to reference UI */
+    --primary-burgundy: #5c3e17;      /* headings / deep warm text (kept var name for compatibility) */
+    --accent-gold: #c9963f;           /* gold accent */
+    --gold-light: #e8c26f;
+    --gold-dark: #a97a2f;
+    --text-dark: #3a2c1a;
+    --text-body: #6b5b45;
+    --text-light: #ffffff;
+
+    --glass-bg: rgba(255, 255, 255, 0.38);
+    --glass-card-bg: rgba(255, 255, 255, 0.55);
+    --glass-card-bg-strong: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.55);
+    --glass-shadow: 0 8px 32px 0 rgba(120, 88, 30, 0.16);
+
+    --gold-gradient: linear-gradient(135deg, #eec877 0%, #cf9c42 100%);
+    --nav-glass: rgba(255, 255, 255, 0.30);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse 900px 600px at 8% 8%, rgba(255, 238, 200, 0.85) 0%, rgba(255, 238, 200, 0) 60%),
+        radial-gradient(ellipse 800px 700px at 95% 15%, rgba(230, 190, 140, 0.55) 0%, rgba(230, 190, 140, 0) 55%),
+        radial-gradient(ellipse 1000px 800px at 50% 100%, rgba(200, 150, 90, 0.35) 0%, rgba(200, 150, 90, 0) 60%),
+        linear-gradient(160deg, #f7ecd9 0%, #f1ddb8 45%, #e9cf9e 100%);
+    background-attachment: fixed;
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ============ Glassmorphism Nav (floating pill) ============ */
+.glass-nav {
+    background: var(--nav-glass);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 100px;
+    box-shadow: 0 8px 32px rgba(120, 88, 30, 0.14);
+    position: sticky;
+    top: 16px;
+    z-index: 1000;
+    margin: 16px 3% 0;
+    padding: 0.75rem 1.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+}
+
+.nav-logo img {
+    height: 42px;
+}
+
+.nav-site-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-dark);
+    white-space: nowrap;
+}
+
+.nav-toggle {
+    display: none;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: var(--text-dark);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 0.35rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 100px;
+    transition: all 0.25s ease;
+}
+
+.nav-links a:hover {
+    background: rgba(255, 255, 255, 0.45);
+    color: var(--gold-dark);
+}
+
+.nav-links a.active {
+    background: rgba(255, 255, 255, 0.65);
+    color: var(--gold-dark);
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(120, 88, 30, 0.15);
+}
+
+/* ============ Buttons ============ */
+.btn-primary {
+    background: var(--gold-gradient);
+    color: #4a2f0e;
+    padding: 0.75rem 1.6rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 6px 20px rgba(201, 150, 63, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(201, 150, 63, 0.5);
+}
+
+.btn-secondary {
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    color: var(--text-dark);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: none;
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 6px 18px rgba(120, 88, 30, 0.15);
+}
+
+/* ============ Glass Cards ============ */
+.glass-card {
+    background: var(--glass-card-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    box-shadow: var(--glass-shadow);
+    padding: 2rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px 0 rgba(120, 88, 30, 0.22);
+}
+
+/* ============ Flash Alerts ============ */
+.glass-alert {
+    padding: 1rem 1.25rem;
+    border-radius: 14px;
+    margin: 1rem 5%;
+    backdrop-filter: blur(12px);
+    font-weight: 500;
+    border: 1px solid var(--glass-border);
+}
+
+.alert-success {
+    background: rgba(76, 175, 80, 0.2);
+    border-color: #4CAF50;
+    color: #2e7d32;
+}
+
+.alert-danger {
+    background: rgba(244, 67, 54, 0.2);
+    border-color: #f44336;
+    color: #c62828;
+}
+
+/* ============ Footer ============ */
+.site-footer {
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-top: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--text-dark);
+    padding: 1.75rem 5%;
+    margin-top: auto;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.footer-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--gold-dark);
+}
+
+/* ============ Auth / Form Layouts ============ */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px);
+    padding: 2rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-burgundy);
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(6px);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: var(--accent-gold);
+    background: rgba(255, 255, 255, 0.85);
+}
+
+.btn-block {
+    width: 100%;
+    justify-content: center;
+    padding: 0.85rem;
+    font-size: 1rem;
+}
+
+/* ============ Dashboard Layout (front-end shared elements) ============ */
+.dashboard-wrapper {
+    display: flex;
+    min-height: calc(100vh - 70px);
+}
+
+.sidebar {
+    width: 250px;
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(16px);
+    border-right: 1px solid var(--glass-border);
+    color: var(--text-dark);
+    padding: 1.5rem 1rem;
+}
+
+.sidebar-menu {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.sidebar-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 0.75rem 1rem;
+    border-radius: 100px;
+    transition: background 0.3s ease;
+}
+
+.sidebar-menu a:hover,
+.sidebar-menu a.active {
+    background: var(--gold-gradient);
+    color: #4a2f0e;
+    font-weight: 600;
+}
+
+.dashboard-content {
+    flex: 1;
+    padding: 2rem;
+}
+
+/* ============ Stat Cards Grid ============ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.stat-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    color: #4a2f0e;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.stat-info h3 {
+    font-size: 1.5rem;
+    color: var(--primary-burgundy);
+}
+
+.stat-info p {
+    color: var(--text-body);
+    font-size: 0.9rem;
+}
+
+/* ============ Glass Table ============ */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.glass-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.glass-table th,
+.glass-table td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-table th {
+    background: rgba(255, 255, 255, 0.4);
+    color: var(--primary-burgundy);
+    font-weight: 600;
+}
+
+.badge {
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.badge-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.badge-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ============ Hero Section ============ */
+.hero-section {
+    padding: 4rem 5% 2rem;
+    text-align: center;
+}
+
+.hero-card {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3.5rem 3rem;
+    position: relative;
+}
+
+.hero-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--primary-burgundy);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-body);
+    margin-bottom: 2rem;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* ============ Menu & Grid Layouts ============ */
+.section-padding {
+    padding: 2.5rem 5%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--primary-burgundy);
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.menu-card {
+    padding: 1.25rem;
+    text-align: center;
+}
+
+.menu-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 16px;
+    margin-bottom: 1rem;
+}
+
+.menu-card-title {
+    color: var(--primary-burgundy);
+    margin-bottom: 0.5rem;
+}
+
+.menu-card-desc {
+    color: var(--text-body);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    min-height: 40px;
+}
+
+.menu-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.price-tag {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary-burgundy);
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+}
+
+/* ============ Feature Icons Grid ============ */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.feature-icon {
+    font-size: 1.6rem;
+    color: #4a2f0e !important;
+    margin-bottom: 0.5rem;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    border-radius: 50%;
+    background: var(--gold-gradient);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 16px rgba(201, 150, 63, 0.35);
+}
+
+/* Ensure feature icons + their text are always perfectly centered,
+   regardless of surrounding content width (Home "Why Choose Adehye"
+   and About "What We Stand For" sections) */
+.features-grid > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+/* ============ Hero Section — two-column with rotating image carousel ============ */
+.hero-card-flex {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    text-align: left;
+    max-width: 1100px;
+}
+
+.hero-text { flex: 1 1 50%; min-width: 280px; }
+.hero-text .hero-actions { justify-content: flex-start; }
+
+.hero-carousel {
+    position: relative;
+    flex: 1 1 48%;
+    min-width: 260px;
+    min-height: 560px;
+    align-self: stretch;
+}
+
+.floating-carousel-img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    max-width: 115%;
+    max-height: 115%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1s ease;
+    animation: floatBob 5s ease-in-out infinite, flameFlicker 2.6s ease-in-out infinite;
+}
+.floating-carousel-img.active {
+    opacity: 1;
+}
+
+.floating-carousel-img:nth-child(2) { animation-delay: -1.2s, -0.6s; }
+.floating-carousel-img:nth-child(3) { animation-delay: -2.4s, -1.2s; }
+.floating-carousel-img:nth-child(4) { animation-delay: -3.6s, -1.8s; }
+.floating-carousel-img:nth-child(5) { animation-delay: -0.8s, -2.1s; }
+.floating-carousel-img:nth-child(6) { animation-delay: -2s, -0.4s; }
+
+@keyframes floatBob {
+    0%, 100% { transform: translateY(0) rotate(-1deg) scale(1); }
+    50%      { transform: translateY(-18px) rotate(1.2deg) scale(1.03); }
+}
+
+@keyframes flameFlicker {
+    0%, 100% { filter: drop-shadow(0 22px 30px rgba(0,0,0,0.45)) drop-shadow(0 0 38px rgba(255,140,40,0.35)) brightness(1); }
+    50%      { filter: drop-shadow(0 22px 30px rgba(0,0,0,0.45)) drop-shadow(0 0 58px rgba(255,105,20,0.6)) brightness(1.08); }
+}
+
+/* Reusable floating image carousel (About page etc.) */
+.floating-carousel {
+    position: relative;
+    width: 100%;
+    min-height: 460px;
+}
+
+/* ============ Water Ripple / Shine Hover Effect ============ */
+.btn-primary,
+.nav-links a,
+.sidebar-menu a,
+.sidebar-nav a,
+.glass-card,
+.menu-card,
+.stat-card,
+.kpi-card,
+.feature-icon,
+.topbar-icon-btn,
+.topbar-user {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::after,
+.nav-links a::after,
+.sidebar-menu a::after,
+.sidebar-nav a::after,
+.glass-card::after,
+.menu-card::after,
+.stat-card::after,
+.kpi-card::after,
+.feature-icon::after,
+.topbar-icon-btn::after,
+.topbar-user::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    border-radius: inherit;
+}
+
+.btn-primary:hover::after,
+.nav-links a:hover::after,
+.sidebar-menu a:hover::after,
+.sidebar-nav a:hover::after,
+.glass-card:hover::after,
+.menu-card:hover::after,
+.stat-card:hover::after,
+.kpi-card:hover::after,
+.feature-icon:hover::after,
+.topbar-icon-btn:hover::after,
+.topbar-user:hover::after {
+    opacity: 1;
+}
+
+/* ============ Mobile off-canvas sidebar for the glass-themed admin
+   pages (Menu Items / Staff Users) ============ */
+.admin-page-toggle {
+    display: none;
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 1200;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    color: var(--text-dark);
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(120,88,30,0.2);
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(58, 44, 26, 0.35);
+    z-index: 900;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS
+   ============================================================ */
+@media (max-width: 992px) {
+    .dashboard-wrapper .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 1001;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        overflow-y: auto;
+    }
+
+    .dashboard-wrapper .sidebar.sidebar-open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show { display: block; }
+    .admin-page-toggle { display: flex; }
+
+    .hero-card-flex {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text .hero-actions { justify-content: center; }
+}
+
+@media (max-width: 860px) {
+    .nav-toggle { display: flex; }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: min(78vw, 300px);
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px) saturate(160%);
+        -webkit-backdrop-filter: blur(20px) saturate(160%);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        padding: 5.5rem 1.5rem 2rem;
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        box-shadow: -8px 0 30px rgba(120, 88, 30, 0.2);
+        z-index: 1100;
+    }
+
+    .nav-links.show { transform: translateX(0); }
+
+    .nav-links li { width: 100%; }
+    .nav-links a { display: block; width: 100%; }
+
+    .glass-nav {
+        margin: 12px 4% 0;
+        padding: 0.65rem 1.1rem;
+    }
+
+    .nav-site-name { font-size: 0.95rem; }
+}
+
+@media (max-width: 640px) {
+    .nav-site-name { display: none; }
+
+    .hero-title { font-size: 2.1rem; }
+    .hero-card { padding: 2.25rem 1.5rem; }
+    .hero-carousel { min-height: 240px; width: 100%; }
+
+    .section-padding { padding: 2rem 5%; }
+    .stats-grid, .cards-grid, .features-grid { gap: 1rem; }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-wrapper .sidebar { width: 82vw; }
+    .dashboard-content { padding: 1.25rem; }
+}
